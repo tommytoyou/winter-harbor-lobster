@@ -3,7 +3,6 @@ import { Hero } from "@/components/home/Hero";
 import { MarqueeStrip } from "@/components/home/MarqueeStrip";
 import { WhySection } from "@/components/home/WhySection";
 import { ProductHighlights } from "@/components/home/ProductHighlights";
-import { TierStrip } from "@/components/home/TierStrip";
 import { FishermenQuote } from "@/components/home/FishermenQuote";
 import { FinalCTA } from "@/components/home/FinalCTA";
 
@@ -20,7 +19,6 @@ export default function HomePage() {
       <MarqueeStrip />
       <WhySection />
       <ProductHighlights />
-      <TierStrip />
       <FishermenQuote />
       <FinalCTA />
     </>

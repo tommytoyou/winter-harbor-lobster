@@ -20,8 +20,8 @@ const values = [
     body: "We can tell you which boat caught your lobster, on which morning, and from which harbor. That traceability isn't a marketing point — it's the natural result of relationships we've spent 70 years building.",
   },
   {
-    title: "Accessible Luxury",
-    body: "Winter Harbor Lobster was founded on a simple belief: the finest Maine lobster shouldn't require a reservation at a Michelin-starred restaurant. It should be on your table, tonight.",
+    title: "Luxury Within Reach",
+    body: "Great lobster shouldn't be reserved for special occasions. We believe the finest Maine catch belongs on any table — not just restaurant ones. Quality is our standard, not our exception.",
   },
 ];
 
@@ -29,9 +29,9 @@ const milestones = [
   { year: "1952", event: "Robert Chadwick founds Winter Harbor Lobster Co. with two local lobstermen" },
   { year: "1968", event: "Overnight shipping program launches — one of the first in Maine" },
   { year: "1985", event: "Second generation takes over; lobsterman network expands to 12 boats" },
-  { year: "2004", event: "Winter Harbor Red brand established for premium-grade catches" },
-  { year: "2019", event: "Third generation joins; sustainability commitments formalized" },
-  { year: "2024", event: "Winter Harbor Blue launched for ultra-premium rare blue lobsters" },
+  { year: "2004", event: "Gift program and retail packaging introduced; delivery expanded nationwide" },
+  { year: "2019", event: "Third generation joins; formal sustainability commitments adopted" },
+  { year: "2024", event: "Direct-to-consumer online platform launches; over 10,000 households served annually" },
 ];
 
 export function OurStoryContent() {
@@ -142,49 +142,6 @@ export function OurStoryContent() {
                 </div>
               </div>
             </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* The Family Tier Positioning */}
-      <section className="py-16 bg-navy-mid border-y border-white/5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="text-[11px] tracking-luxury text-gold/70 uppercase mb-4">
-              Where We Fit
-            </p>
-            <h2
-              className="font-display font-bold text-white mb-6"
-              style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)" }}
-            >
-              The Entry Point to the Winter Harbor Family
-            </h2>
-            <p className="text-white/55 text-base leading-relaxed mb-8">
-              Winter Harbor Lobster is Tier I — the most accessible tier in our three-brand family.
-              We believe in luxury without pretension. The same Maine waters. The same fishermen.
-              A price that makes a great lobster dinner possible for anyone who values quality.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a
-                href="https://winter-harbor-red-lobster.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-white/50 hover:text-gold transition-colors flex items-center gap-2"
-              >
-                Explore Tier II — Winter Harbor Red
-                <ArrowRight size={13} />
-              </a>
-              <span className="text-white/20 hidden sm:block">·</span>
-              <a
-                href="https://winter-harbor-blue-lobsters-website.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-white/50 hover:text-gold transition-colors flex items-center gap-2"
-              >
-                Explore Tier III — Winter Harbor Blue
-                <ArrowRight size={13} />
-              </a>
-            </div>
           </div>
         </div>
       </section>

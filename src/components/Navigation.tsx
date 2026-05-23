@@ -112,15 +112,15 @@ export function Navigation() {
                 );
               })}
 
-              {/* Tier Switcher */}
+              {/* Tier Switcher — whisper only */}
               <div className="relative">
                 <button
                   onClick={() => setTierOpen((o) => !o)}
-                  className="flex items-center gap-1.5 text-sm text-gold/80 hover:text-gold transition-colors duration-200 border border-gold/30 hover:border-gold/60 rounded px-3 py-1.5"
+                  className="flex items-center gap-1 text-[10px] tracking-luxury text-white/30 hover:text-white/55 uppercase transition-colors duration-200"
                 >
-                  <span className="tracking-wide">The Family</span>
+                  Explore the Family
                   <ChevronDown
-                    size={14}
+                    size={10}
                     className={`transition-transform duration-200 ${tierOpen ? "rotate-180" : ""}`}
                   />
                 </button>
@@ -133,58 +133,29 @@ export function Navigation() {
                         onClick={() => setTierOpen(false)}
                       />
                       <motion.div
-                        initial={{ opacity: 0, y: 8, scale: 0.97 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 8, scale: 0.97 }}
-                        transition={{ duration: 0.2 }}
-                        className="absolute right-0 top-full mt-2 w-72 bg-navy-mid border border-gold/20 shadow-2xl shadow-black/40 z-20 overflow-hidden"
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 6 }}
+                        transition={{ duration: 0.18 }}
+                        className="absolute right-0 top-full mt-2 w-56 bg-navy-mid border border-white/10 shadow-xl shadow-black/40 z-20 overflow-hidden"
                       >
-                        <div className="p-3 border-b border-white/5">
-                          <p className="text-[10px] tracking-luxury text-white/40 uppercase">
-                            Winter Harbor Family
+                        <div className="px-4 py-2.5 border-b border-white/5">
+                          <p className="text-[9px] tracking-luxury text-white/25 uppercase">
+                            Also from Winter Harbor
                           </p>
                         </div>
-                        {tiers.map((t) => {
-                          const itemClass = `flex items-center justify-between px-4 py-3 transition-colors duration-200 group ${
-                            t.internal ? "bg-gold/5 hover:bg-gold/10" : "hover:bg-white/5"
-                          }`;
-                          const itemInner = (
-                            <>
-                              <div>
-                                <div className="text-sm font-medium" style={{ color: t.color }}>
-                                  {t.label}
-                                </div>
-                                <div className="text-[11px] text-white/40 mt-0.5">{t.tier}</div>
-                              </div>
-                              {t.internal && (
-                                <span className="text-[10px] text-gold/60 tracking-luxury uppercase border border-gold/30 px-2 py-0.5">
-                                  Active
-                                </span>
-                              )}
-                            </>
-                          );
-                          return t.internal ? (
-                            <Link
-                              key={t.label}
-                              href={t.href}
-                              onClick={() => setTierOpen(false)}
-                              className={itemClass}
-                            >
-                              {itemInner}
-                            </Link>
-                          ) : (
-                            <a
-                              key={t.label}
-                              href={t.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={() => setTierOpen(false)}
-                              className={itemClass}
-                            >
-                              {itemInner}
-                            </a>
-                          );
-                        })}
+                        {tiers.filter((t) => !t.internal).map((t) => (
+                          <a
+                            key={t.label}
+                            href={t.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setTierOpen(false)}
+                            className="flex items-center px-4 py-3 text-sm text-white/50 hover:text-white/80 hover:bg-white/4 transition-colors duration-150"
+                          >
+                            {t.label}
+                          </a>
+                        ))}
                       </motion.div>
                     </>
                   )}
@@ -270,39 +241,21 @@ export function Navigation() {
                 transition={{ delay: 0.45 }}
                 className="mt-8 pt-8 border-t border-white/10"
               >
-                <p className="text-[11px] tracking-luxury text-white/40 uppercase mb-4">
-                  The Winter Harbor Family
+                <p className="text-[9px] tracking-luxury text-white/20 uppercase mb-3">
+                  Also from Winter Harbor
                 </p>
-                {tiers.map((t) => {
-                  const mobileItemClass = "flex items-center justify-between py-2.5 group";
-                  const mobileItemInner = (
-                    <>
-                      <span className="text-sm" style={{ color: t.color }}>{t.label}</span>
-                      <span className="text-[10px] text-white/30">{t.tier}</span>
-                    </>
-                  );
-                  return t.internal ? (
-                    <Link
-                      key={t.label}
-                      href={t.href}
-                      onClick={() => setMobileOpen(false)}
-                      className={mobileItemClass}
-                    >
-                      {mobileItemInner}
-                    </Link>
-                  ) : (
-                    <a
-                      key={t.label}
-                      href={t.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setMobileOpen(false)}
-                      className={mobileItemClass}
-                    >
-                      {mobileItemInner}
-                    </a>
-                  );
-                })}
+                {tiers.filter((t) => !t.internal).map((t) => (
+                  <a
+                    key={t.label}
+                    href={t.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMobileOpen(false)}
+                    className="block py-2 text-sm text-white/30 hover:text-white/55 transition-colors"
+                  >
+                    {t.label}
+                  </a>
+                ))}
               </motion.div>
             </nav>
           </motion.div>
