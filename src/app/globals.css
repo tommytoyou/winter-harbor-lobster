@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-navy text-white antialiased;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-navy-deep;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gold/30;
+    border-radius: 0;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gold/50;
+  }
+
+  ::selection {
+    @apply bg-burgundy/80 text-white;
+  }
+
+  .font-display {
+    font-feature-settings: "lnum" 1, "kern" 1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .luxury-border {
+    @apply border border-white/10;
+  }
+
+  .gold-line {
+    @apply h-px w-16 bg-gold;
+  }
+
+  .ornament-divider {
+    @apply flex items-center gap-3;
+  }
+  .ornament-divider::before,
+  .ornament-divider::after {
+    content: "";
+    @apply flex-1 h-px bg-gradient-to-r from-transparent to-gold/40;
+  }
+  .ornament-divider::after {
+    @apply bg-gradient-to-l from-transparent to-gold/40;
+  }
+
+  .img-hover-scale {
+    @apply transition-transform duration-700 ease-luxury;
+  }
+  .group:hover .img-hover-scale {
+    @apply scale-105;
+  }
+
+  .warm-glow {
+    box-shadow: 0 0 60px rgba(212, 175, 119, 0.08);
+  }
+}
